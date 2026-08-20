@@ -40,6 +40,12 @@ class AppSettings(BaseSettings):
     llm_max_new_tokens: int = 512
     llm_temperature: float = 0.7
 
+    # Web Search
+    web_search_enabled: bool = True
+    brave_search_api_key: str = ""
+    web_search_max_results: int = 5
+    web_search_max_tokens: int = 4096
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",

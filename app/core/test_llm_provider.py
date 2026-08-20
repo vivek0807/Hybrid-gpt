@@ -9,7 +9,6 @@ def main() -> None:
 
     llm_provider = LocalLlmProvider(
         model_name=settings.llm_model,
-        device=settings.llm_device,
         max_new_tokens=settings.llm_max_new_tokens,
         temperature=settings.llm_temperature,
     )
