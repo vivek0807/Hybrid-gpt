@@ -101,6 +101,20 @@ class AppSettings(BaseSettings):
             raise ValueError(
                 "LLM_TEMPERATURE cannot be negative"
             )
+        if self.web_search_enabled and not self.brave_search_api_key.strip():
+            raise ValueError(
+                "BRAVE_SEARCH_API_KEY must be provided when web search is enabled"
+            )
+
+        if self.web_search_max_results <= 0:
+            raise ValueError(
+                "WEB_SEARCH_MAX_RESULTS must be greater than 0"
+            )
+
+        if self.web_search_max_tokens <= 0:
+            raise ValueError(
+                "WEB_SEARCH_MAX_TOKENS must be greater than 0"
+            )
 
         return self
 
