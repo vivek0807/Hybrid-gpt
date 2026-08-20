@@ -1,0 +1,10 @@
+sources:
+  - name: personal_memory_md
+    type: directory
+    path: memory
+    category: personal_memory
+    allowed_extensions:
+      - .md
+      - .txt
+    recursive: true
+    enabled: true
